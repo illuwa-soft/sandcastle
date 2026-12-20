@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 const root = path.resolve(import.meta.dirname, "..");
 
 describe("hello.md", () => {
-  it("is a single line greeting that ends with a period", () => {
+  it("is exactly the greeting followed by a newline", () => {
     const content = readFileSync(path.join(root, "hello.md"), "utf8");
     expect(content).toBe("Hello from the factory.\n");
   });
