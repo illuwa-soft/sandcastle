@@ -1,1 +1,1 @@
-Thank you
+Thanks for reading.
