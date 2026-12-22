@@ -88,7 +88,7 @@ export const buildRecoveryMessage = (input: RecoveryInput): string => {
         );
 
   return [
-    `Patch application failed at step ${failedIndex + 1} (${failedStepInfo.label}).`,
+    `Patch application failed at step ${failedIndex + 1} of ${steps.length} (${failedStepInfo.label}).`,
     "",
     ...preamble,
     ...resolution,
