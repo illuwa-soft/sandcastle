@@ -14,7 +14,7 @@ describe("buildRecoveryMessage", () => {
     });
 
     expect(msg).toContain(
-      "Patch application failed at step 1 (committed changes).",
+      "Patch application failed at step 1 of 3 (committed changes).",
     );
     expect(msg).toContain("git am --continue");
     expect(msg).toContain(`git apply ${patchDir}/changes.patch`);
@@ -31,7 +31,7 @@ describe("buildRecoveryMessage", () => {
     });
 
     expect(msg).toContain(
-      "Patch application failed at step 1 (committed changes).",
+      "Patch application failed at step 1 of 1 (committed changes).",
     );
     expect(msg).toContain("git am --continue");
     expect(msg).not.toContain("git apply");
@@ -49,7 +49,7 @@ describe("buildRecoveryMessage", () => {
 
     // Commits already applied, so no git am instructions
     expect(msg).toContain(
-      "Patch application failed at step 2 (uncommitted changes).",
+      "Patch application failed at step 2 of 3 (uncommitted changes).",
     );
     expect(msg).not.toContain("git am");
     expect(msg).toContain(`git apply ${patchDir}/changes.patch`);
@@ -66,7 +66,7 @@ describe("buildRecoveryMessage", () => {
     });
 
     expect(msg).toContain(
-      "Patch application failed at step 1 (uncommitted changes).",
+      "Patch application failed at step 1 of 1 (uncommitted changes).",
     );
     expect(msg).toContain(`git apply ${patchDir}/changes.patch`);
     expect(msg).not.toContain("cp -r");
@@ -83,7 +83,7 @@ describe("buildRecoveryMessage", () => {
 
     // Commits and diff already applied
     expect(msg).toContain(
-      "Patch application failed at step 3 (untracked files).",
+      "Patch application failed at step 3 of 3 (untracked files).",
     );
     expect(msg).not.toContain("git am");
     expect(msg).not.toContain("git apply");
@@ -103,6 +103,22 @@ describe("buildRecoveryMessage", () => {
     expect(msg).not.toContain("git am");
     expect(msg).not.toContain("cp -r");
     expect(msg).toContain("git apply");
+  });
+
+  it("total counts only the steps that had changes", () => {
+    // Commits and untracked, no diff: untracked is the second of two steps,
+    // not of three
+    const msg = buildRecoveryMessage({
+      patchDir,
+      failedStep: "untracked",
+      hasCommits: true,
+      hasDiff: false,
+      hasUntracked: true,
+    });
+
+    expect(msg).toContain(
+      "Patch application failed at step 2 of 2 (untracked files).",
+    );
   });
 
   it("paths are relative to repo root", () => {
