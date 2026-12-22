@@ -7,7 +7,13 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!**/dist", "!**/.changeset", "!**/api-report"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/.changeset",
+      "!**/api-report",
+      "!CONTRIBUTORS.md"
+    ]
   },
   "formatter": {
     "enabled": true,
